@@ -1,0 +1,121 @@
+/* Astral Drift — the interface around the canvas: a top HUD bar, a side panel
+   with the selected planet and the discovery log, and a help bar. Deep-space
+   blues and gold, all system fonts, no external assets. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+  color: #e8eef7;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 210px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 16px;
+  background: linear-gradient(rgba(5, 10, 20, 0.88), rgba(5, 10, 20, 0.55) 80%, transparent);
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.hud-block .label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #8fa3c8;
+}
+.hud-block span:last-child { font-weight: 700; }
+#hud-credits { color: #ffd76a; }
+#hud-ore { color: #d8a06a; }
+#hud-artifacts { color: #c9a6ff; }
+#hud-sol { color: #7fd8ff; }
+.fuel-block { min-width: 170px; }
+#fuel-text { font-weight: 700; letter-spacing: 0.08em; }
+.fuel-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#fuel-bar { height: 100%; width: 100%; transition: width 0.2s; }
+.fuel { background: #57d977; }
+.fuel.mid { background: #ffd76a; }
+.fuel.low { background: #ff5a5a; }
+.target-block { margin-left: auto; color: #bfe9ff; font-size: 13px; }
+
+#side {
+  position: fixed;
+  top: 56px;
+  right: 12px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+#planet-panel, #log-panel {
+  background: rgba(5, 10, 20, 0.78);
+  border: 1px solid rgba(127, 216, 255, 0.28);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+#planet-panel h2, #log-panel h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #7fd8ff;
+}
+#planet-panel p { margin: 4px 0; font-size: 13px; line-height: 1.45; }
+#planet-panel .kind { color: #8fa3c8; font-size: 11px; letter-spacing: 0.1em; }
+#planet-panel .artifact { color: #c9a6ff; font-weight: 700; }
+#log { margin: 0; padding: 0; list-style: none; max-height: 300px; overflow: hidden; }
+#log li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 5px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+#log li:first-child { border-top: none; }
+#log li b { color: #ffd76a; }
+
+#help {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #9fb8d8;
+  background: linear-gradient(transparent, rgba(5, 10, 20, 0.85));
+  z-index: 2;
+  pointer-events: none;
+}
